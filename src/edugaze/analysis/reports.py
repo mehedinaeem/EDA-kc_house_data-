@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from edugaze.visualization import PlotResult, save_png
+from edugaze.visualization._common import origin_title
 from .aoi import analyze_aois
 from .statistics import analyze_gaze
 
@@ -36,8 +37,9 @@ def _figure():
     return figure, figure.add_subplot()
 
 
-def _save(figure, axes, path, kind, dpi):
-    save_png(PlotResult(figure, axes, {'kind': kind, 'data_kind': 'recorded_human_gaze'}), path, dpi=dpi)
+def _save(figure, axes, path, kind, dpi, data_kind):
+    axes.set_title(origin_title(axes.get_title(),data_kind))
+    save_png(PlotResult(figure, axes, {'kind': kind, 'data_kind': data_kind}), path, dpi=dpi)
     figure.clear()
 
 
@@ -63,7 +65,7 @@ def export_analysis(matched, aois, destination, *, grid=(6, 4), dpi=300, provena
               'fixation_aoi_assignments': aoi.assignments, 'aoi_transitions': aoi.transitions,
               'aoi_transition_counts': aoi.transition_counts}
     metadata = {'image_name': matched.path.name, 'image_size': [width, height],
-                'data_kind': 'recorded_human_gaze', 'coordinate_unit': 'image pixels',
+                'data_kind': matched.data_kind, 'coordinate_unit': 'image pixels',
                 'aoi_boundary_policy': 'left/top included; right/bottom excluded; overlaps rejected',
                 'duration_policy': 'positive finite observed milliseconds; unknown totals null; observed subtotal explicit',
                 'ttff_policy': 'observed fixation_onset_ms minus observed trial_start_ms; complete valid trials only',
@@ -90,14 +92,14 @@ def export_analysis(matched, aois, destination, *, grid=(6, 4), dpi=300, provena
                   bbox={'facecolor':'black','alpha':.7,'edgecolor':'none','pad':2})
     axes.set(xlim=(0,width), ylim=(height,0), xlabel='Image x (pixels)', ylabel='Image y (pixels)',
              title=f'User-defined rectangular AOIs · {matched.path.name}')
-    _save(figure, axes, destination/'aoi_overlay.png', 'aoi_definitions', dpi)
+    _save(figure, axes, destination/'aoi_overlay.png', 'aoi_definitions', dpi, matched.data_kind)
 
     figure, axes = _figure()
     axes.barh(aoi.summary.aoi_id, aoi.summary.fixation_count, color='#173f5f')
     axes.set(xlabel='Recorded fixation count', ylabel='AOI ID', title='Recorded fixations per AOI')
     for i, count in enumerate(aoi.summary.fixation_count):
         axes.text(count, i, f' {count}', va='center', fontsize=9)
-    _save(figure, axes, destination/'aoi_fixation_counts.png', 'aoi_fixation_counts', dpi)
+    _save(figure, axes, destination/'aoi_fixation_counts.png', 'aoi_fixation_counts', dpi, matched.data_kind)
 
     figure, axes = _figure()
     observed = aoi.summary.observed_fixation_duration_ms
@@ -112,14 +114,14 @@ def export_analysis(matched, aois, destination, *, grid=(6, 4), dpi=300, provena
     axes.margins(x=.35)
     axes.set(xlabel='Sum of available positive measured durations (ms)', ylabel='AOI ID',
              title='Observed fixation duration per AOI · coverage shown in labels')
-    _save(figure, axes, destination/'aoi_durations.png', 'observed_aoi_durations', dpi)
+    _save(figure, axes, destination/'aoi_durations.png', 'observed_aoi_durations', dpi, matched.data_kind)
 
     figure, axes = _figure()
     values = stats.spatial.fixation_count.to_numpy().reshape(grid[1], grid[0])
     heat = axes.imshow(values, origin='upper', extent=(0,width,height,0), interpolation='nearest', cmap='viridis')
     figure.colorbar(heat, ax=axes, label='Recorded fixation count per grid cell')
     axes.set(xlabel='Image x (pixels)', ylabel='Image y (pixels)', title='Spatial fixation distribution · unsmoothed counts')
-    _save(figure, axes, destination/'spatial_distribution.png', 'spatial_fixation_counts', dpi)
+    _save(figure, axes, destination/'spatial_distribution.png', 'spatial_fixation_counts', dpi, matched.data_kind)
 
     figure, axes = _figure()
     identifiers = [a.aoi_id for a in aois]
@@ -135,5 +137,5 @@ def export_analysis(matched, aois, destination, *, grid=(6, 4), dpi=300, provena
     axes.set_yticks(range(len(aois)), labels=identifiers)
     axes.set(xlabel='To AOI', ylabel='From AOI', title='Direct transitions between different AOIs')
     figure.colorbar(heat, ax=axes, label='Recorded consecutive-fixation transition count')
-    _save(figure, axes, destination/'aoi_transitions.png', 'direct_aoi_transitions', dpi)
+    _save(figure, axes, destination/'aoi_transitions.png', 'direct_aoi_transitions', dpi, matched.data_kind)
     return report

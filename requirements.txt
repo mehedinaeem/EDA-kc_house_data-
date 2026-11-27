@@ -1,2 +1,5 @@
-# Core loader, visualization and dashboard dependencies are declared in pyproject.toml.
+# Core loaders, human-gaze analysis, educational workflows and Streamlit dashboard.
+# Runtime bounds are declared once in pyproject.toml.
 -e .
+# Optional PyTorch baseline: pip install -r requirements-ml.txt
+# Optional Chrome workflow tests: pip install -r requirements-dev.txt

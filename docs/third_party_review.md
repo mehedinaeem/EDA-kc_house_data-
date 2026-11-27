@@ -1,6 +1,6 @@
 # Third-party review
 
-Historical Phase 1 record. For the current real dataset integration, see
+Historical Phase 1 record. Phase 8 adds a [detailed source/dependency/reuse review](ml_baseline.md) and [file inventory](scanpath_reference_inventory.json). No reference model/code was reused. For the real dataset integration, see
 [Phase 2](coco_freeview.md).
 
 Review scope: files supplied inside the two local ZIP archives. No external dataset

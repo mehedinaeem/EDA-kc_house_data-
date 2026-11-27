@@ -62,9 +62,10 @@ def plot_scanpath(matched, *, participant=None, record_index=None, show_duration
             figure.text(.09 + .29*column, (bottom-1.0-.16*table_row)/figure.get_figheight(),
                         f'{number}: {duration}', fontsize=8, color='#173f5f')
     excluded = int((~valid).sum())
-    figure.text(.09, .12/figure.get_figheight(), f'{len(points)} recorded fixations · {excluded} excluded coordinates · '
+    observation = 'artificial' if matched.data_kind == 'synthetic_demo' else 'recorded'
+    figure.text(.09, .12/figure.get_figheight(), f'{len(points)} {observation} fixations · {excluded} excluded coordinates · '
                 'numbers follow source order; gaps are retained', fontsize=8, color='#394756')
-    metadata = {'kind': 'scanpath', 'data_kind': 'recorded_human_gaze',
+    metadata = {'kind': 'scanpath', 'data_kind': matched.data_kind,
                 'image_name': matched.path.name, 'participant_id': who, 'record_index': record,
                 'selected_fixations': len(df), 'plotted_fixations': len(points),
                 'excluded_coordinates': excluded, 'line_segments': len(segments),

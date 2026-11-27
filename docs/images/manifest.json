@@ -1,0 +1,112 @@
+{
+  "captured_on": "2026-11-27",
+  "capture_report": {
+    "passed": true,
+    "screenshots": [
+      "dashboard_overview.png",
+      "recorded_statistics.png",
+      "educational_aoi_dashboard.png",
+      "educational_visualization_dashboard.png",
+      "educational_comparison_dashboard.png",
+      "model_dashboard_SYNTHETIC_input.png",
+      "webcam_consent_dashboard.png"
+    ],
+    "page_errors": [],
+    "camera_requested": false,
+    "visual_examples": "explicit synthetic educational demo; no real student records",
+    "real_data_views": "aggregate COCO-FreeView inventory/statistics only",
+    "model_example": "actual trained model on synthetic diagram; unvalidated out-of-domain demonstration"
+  },
+  "files": [
+    {
+      "file": "SYNTHETIC_diagram_original.png",
+      "sha256": "23f65e183fc6a3998c1d92876534a1e68dee15871ba26ca37a24d754fe06bbaa",
+      "bytes": 33409
+    },
+    {
+      "file": "SYNTHETIC_diagram_redesigned.png",
+      "sha256": "e8bd6c86cf3ba4a1d7d61e13229f9731391afbed6bcf1bfc4ea8e2c966c54c2e",
+      "bytes": 29204
+    },
+    {
+      "file": "SYNTHETIC_heatmap.png",
+      "sha256": "3ca8d752d59a36a476334b72a262d23a2b03233e3e85a3824dc2c0d73a33470d",
+      "bytes": 144009
+    },
+    {
+      "file": "SYNTHETIC_scanpath.png",
+      "sha256": "3cef5df7dfcbd383cf414c6dd465299f42ce255ed0618cd5bd25ffc9b3f9234c",
+      "bytes": 160487
+    },
+    {
+      "file": "coordinate_alignment.png",
+      "sha256": "d3035f413313106ae9e1c569fdab246a991e6a7a09435a94e7ce3acb576d9882",
+      "bytes": 134427
+    },
+    {
+      "file": "coordinate_alignment.svg",
+      "sha256": "4f5279abf532a4e04d4e0c5450091cd2625b3e4f7dcb7e12acb19af57f5bafd2",
+      "bytes": 85890
+    },
+    {
+      "file": "dashboard_overview.png",
+      "sha256": "aedbdabe69be0feefff5293ce2fea2ecb851404dfa14a64ca6232be1a45c1bc6",
+      "bytes": 146213
+    },
+    {
+      "file": "educational_aoi_dashboard.png",
+      "sha256": "6c3f4118dac0edd4b4cdd37f3abad6095b9ad523dc3927884d4fb6c85c9b8663",
+      "bytes": 132809
+    },
+    {
+      "file": "educational_comparison_dashboard.png",
+      "sha256": "41e6aa8e085aa9e2984fd9b9ef13440fbd947d944637b8568e1b20f4daec936d",
+      "bytes": 122989
+    },
+    {
+      "file": "educational_visualization_dashboard.png",
+      "sha256": "5e43281939713c4278e4e862b18ae5bd285a20daf3dacee9000af18377bf27c7",
+      "bytes": 167476
+    },
+    {
+      "file": "measured_saliency_metrics.png",
+      "sha256": "ef0faf7112b5467f2527fadc9894a5261712bf608a74cecf2b267004045a2b89",
+      "bytes": 147089
+    },
+    {
+      "file": "measured_saliency_metrics.svg",
+      "sha256": "89c80025519e39b038760f947f6e54cee37e6b4d9ccc0dc3a1592ad1fc02b54f",
+      "bytes": 97447
+    },
+    {
+      "file": "model_dashboard_SYNTHETIC_input.png",
+      "sha256": "e735710fc410ff7dcf23a16090a54426103fd935362c17b050eb6b05fcefd6b6",
+      "bytes": 168921
+    },
+    {
+      "file": "model_prediction_SYNTHETIC_input.png",
+      "sha256": "1f40f7b77d325aed4a591821eb65b1cfea275b24a7476cb8452e45f1c58aa746",
+      "bytes": 562390
+    },
+    {
+      "file": "recorded_statistics.png",
+      "sha256": "3cb88200200208de814f7872422ff055622928ae85683d1ca6385950003f2088",
+      "bytes": 146518
+    },
+    {
+      "file": "research_workflow.png",
+      "sha256": "9d6fe6c5dd7860b724dec0365653d8037bb5c56eacdb3c7ab5f42dddd906b628",
+      "bytes": 196256
+    },
+    {
+      "file": "research_workflow.svg",
+      "sha256": "f4b423a3e74249fc8553f383ac516ece28e42c7d28ac791415aaa822b526ca03",
+      "bytes": 110949
+    },
+    {
+      "file": "webcam_consent_dashboard.png",
+      "sha256": "8a816cf7b56db4d2a5fb038f10f5959c15f05e44631a6ecff17bb92e62d25bb1",
+      "bytes": 186613
+    }
+  ]
+}

@@ -12,6 +12,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import pandas as pd
+from .alignment import ContentRectangle, align_coordinates
 
 DISPLAY_WIDTH, DISPLAY_HEIGHT = 1680, 1050
 FIELDS = {'trial_ind', 'name', 'subject', 'task', 'condition', 'X', 'Y', 'T', 'length', 'split'}
@@ -69,7 +70,8 @@ class MatchedImage:
     path: Path
     pixels_bgr: np.ndarray
     fixations: pd.DataFrame
-    geometry: ImageGeometry
+    geometry: ImageGeometry | ContentRectangle
+    data_kind: str = "recorded_human_gaze"
 
 
 class CocoFreeView:
@@ -212,8 +214,10 @@ class CocoFreeView:
             df['x_image'] = df.x_display
             df['y_image'] = df.y_display
         else:
-            df['x_image'] = (df.x_display - geometry.left) * width / geometry.width
-            df['y_image'] = (df.y_display - geometry.top) * height / geometry.height
+            xi, yi, _, _ = align_coordinates(df.x_display, df.y_display,
+                image_size=(width,height), canvas_size=(DISPLAY_WIDTH,DISPLAY_HEIGHT),
+                rectangle=ContentRectangle(geometry.left,geometry.top,geometry.width,geometry.height))
+            df['x_image'],df['y_image'] = xi,yi
         df['x_normalized'] = df.x_image / width
         df['y_normalized'] = df.y_image / height
         df['inside_image'] = (df.valid_display & df.x_image.ge(0) & df.x_image.lt(width)

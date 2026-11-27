@@ -1,0 +1,27 @@
+{
+  "study_id": "synthetic_cnn_study",
+  "data_origin": "synthetic_demo",
+  "notice": "ALL gaze, scores and timings are artificial. No real students; no educational conclusion.",
+  "diagrams": [
+    {
+      "diagram_id": "cnn_demo",
+      "version": "original",
+      "diagram_sha256": "23f65e183fc6a3998c1d92876534a1e68dee15871ba26ca37a24d754fe06bbaa",
+      "image_size": [
+        1200,
+        720
+      ],
+      "file": "cnn_demo__original.png"
+    },
+    {
+      "diagram_id": "cnn_demo",
+      "version": "redesigned",
+      "diagram_sha256": "e8bd6c86cf3ba4a1d7d61e13229f9731391afbed6bcf1bfc4ea8e2c966c54c2e",
+      "image_size": [
+        1200,
+        720
+      ],
+      "file": "cnn_demo__redesigned.png"
+    }
+  ]
+}

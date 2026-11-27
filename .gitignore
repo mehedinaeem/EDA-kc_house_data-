@@ -26,3 +26,14 @@ outputs/**
 !.env.example
 .DS_Store
 Thumbs.db
+
+# Measured educational study data stays local; labeled synthetic examples may be tracked.
+data/educational/raw/*
+!data/educational/raw/README.md
+data/educational/processed/*
+!data/educational/processed/README.md
+
+# Consented webcam behavioral exports remain local/private.
+data/educational/webcam/
+webcam_raw_session*.json
+webcam_raw_samples*.csv

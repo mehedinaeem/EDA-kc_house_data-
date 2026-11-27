@@ -16,7 +16,7 @@ from edugaze.analysis import analyze_gaze, load_aois
 from edugaze.analysis.reports import _json_safe, _table_records, export_analysis
 from edugaze.datasets import CocoFreeView
 from edugaze.visualization import plot_heatmap, plot_scanpath, save_png
-from edugaze.visualization._common import coordinate_mask, select_rows
+from edugaze.visualization._common import coordinate_mask, origin_title, select_rows
 
 
 FIXATIONS = Path('fixations/COCOFreeView_fixations_trainval.json')
@@ -76,7 +76,7 @@ def _on_photo(figure, matched, title):
     figure.add_layout_image(source=Image.fromarray(cv2.cvtColor(matched.pixels_bgr, cv2.COLOR_BGR2RGB)),
                             xref='x', yref='y', x=0, y=0, sizex=width, sizey=height,
                             xanchor='left', yanchor='top', sizing='stretch', layer='below')
-    figure.update_layout(title=title, height=620, margin={'l':20,'r':20,'t':50,'b':30},
+    figure.update_layout(title=origin_title(title,matched.data_kind), meta={'data_kind':matched.data_kind}, height=620, margin={'l':20,'r':20,'t':50,'b':30},
                          paper_bgcolor='white', plot_bgcolor='white', dragmode='pan',
                          xaxis={'range':[0,width],'title':'Image x (pixels)','constrain':'domain','showgrid':False,'zeroline':False},
                          yaxis={'range':[height,0],'title':'Image y (pixels)','scaleanchor':'x','scaleratio':1,'showgrid':False,'zeroline':False})
@@ -159,7 +159,7 @@ def statistics_exports(matched, *, provenance=None):
               'trial_statistics':result.trials, 'saccade_distances':result.saccades,
               'spatial_distribution':result.spatial}
     files = {name+'.csv':table.to_csv(index=False,na_rep='').encode() for name,table in tables.items()}
-    report = {'metadata':{'data_kind':'recorded_human_gaze','image_name':matched.path.name,
+    report = {'metadata':{'data_kind':matched.data_kind,'image_name':matched.path.name,
                            'image_size':[width,height],'provenance':provenance or {}},
               'summary':result.summary,'tables':{name:_table_records(table) for name,table in tables.items()}}
     files['gaze_statistics.json'] = json.dumps(_json_safe(report),indent=2,allow_nan=False).encode()

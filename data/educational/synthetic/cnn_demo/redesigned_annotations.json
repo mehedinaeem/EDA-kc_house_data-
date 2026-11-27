@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "study_id": "synthetic_cnn_study",
+  "diagram_id": "cnn_demo",
+  "version": "redesigned",
+  "diagram_sha256": "e8bd6c86cf3ba4a1d7d61e13229f9731391afbed6bcf1bfc4ea8e2c966c54c2e",
+  "data_origin": "synthetic_demo",
+  "image_width": 1200,
+  "image_height": 720,
+  "aois": [
+    {
+      "aoi_id": "input",
+      "name": "Input image",
+      "x": 40,
+      "y": 290,
+      "width": 245,
+      "height": 140
+    },
+    {
+      "aoi_id": "convolution",
+      "name": "Convolution",
+      "x": 330,
+      "y": 290,
+      "width": 245,
+      "height": 140
+    },
+    {
+      "aoi_id": "features",
+      "name": "Feature maps",
+      "x": 620,
+      "y": 290,
+      "width": 245,
+      "height": 140
+    },
+    {
+      "aoi_id": "prediction",
+      "name": "Prediction",
+      "x": 910,
+      "y": 290,
+      "width": 245,
+      "height": 140
+    }
+  ]
+}

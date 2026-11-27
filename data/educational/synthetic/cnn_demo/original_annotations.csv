@@ -1,0 +1,5 @@
+schema_version,study_id,diagram_id,version,diagram_sha256,data_origin,image_width,image_height,aoi_id,name,x,y,width,height
+1,synthetic_cnn_study,cnn_demo,original,23f65e183fc6a3998c1d92876534a1e68dee15871ba26ca37a24d754fe06bbaa,synthetic_demo,1200,720,input,Input image,110,210,270,120
+1,synthetic_cnn_study,cnn_demo,original,23f65e183fc6a3998c1d92876534a1e68dee15871ba26ca37a24d754fe06bbaa,synthetic_demo,1200,720,convolution,Convolution,710,170,270,120
+1,synthetic_cnn_study,cnn_demo,original,23f65e183fc6a3998c1d92876534a1e68dee15871ba26ca37a24d754fe06bbaa,synthetic_demo,1200,720,features,Feature maps,280,460,270,120
+1,synthetic_cnn_study,cnn_demo,original,23f65e183fc6a3998c1d92876534a1e68dee15871ba26ca37a24d754fe06bbaa,synthetic_demo,1200,720,prediction,Prediction,820,440,270,120

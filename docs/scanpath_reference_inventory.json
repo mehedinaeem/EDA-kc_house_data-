@@ -1,0 +1,235 @@
+{
+  "reference_only": true,
+  "no_source_or_checkpoint_reused": true,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 1805,
+      "sha256": "e265571230f4c1290fcbd74afb62b90951b518558c5dbc22b93ced18b7c5a2aa"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1073,
+      "sha256": "cd6ad23fa5f3d9f447928599a6062a249e3d7399c416cea6bb96923b07dc384f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5128,
+      "sha256": "72ffc89a03ac52949a05ba450f26592c32d871e0b49ec8fc68c2882ab2699bad"
+    },
+    {
+      "path": "coco_search18_logo.png",
+      "bytes": 6568711,
+      "sha256": "441b4586ea5d9d0a78e629812c9105020439c202c599a51f1379ce16a204de22"
+    },
+    {
+      "path": "dataset.py",
+      "bytes": 2917,
+      "sha256": "ab300b20ec9ab42319da2c133a25c520248a0e1ed13e552719807336120c4c5b",
+      "imports": [
+        "irl_dcb.data",
+        "irl_dcb.utils",
+        "numpy"
+      ]
+    },
+    {
+      "path": "extract_DCBs_demo.py",
+      "bytes": 1923,
+      "sha256": "862ed809c6182573bae8e63c53c2ce93929d6bc4ae5028db5737d1d838bea9db",
+      "imports": [
+        "PIL",
+        "detectron2",
+        "detectron2.config",
+        "detectron2.engine",
+        "detectron2.modeling",
+        "numpy",
+        "torch",
+        "torch.nn.functional"
+      ]
+    },
+    {
+      "path": "hparams/coco_search18.json",
+      "bytes": 1018,
+      "sha256": "77e54f80c7ada1f082fffac7497ddd65fc225e9b86b91a85a4ae745fc10e08f2"
+    },
+    {
+      "path": "irl_dcb/builder.py",
+      "bytes": 1866,
+      "sha256": "91da4b86afc514878bfe1df9630bb53cd62a081baae644c234c1d95e5243b25f",
+      "imports": [
+        "environment",
+        "models",
+        "torch",
+        "utils"
+      ]
+    },
+    {
+      "path": "irl_dcb/config.py",
+      "bytes": 4073,
+      "sha256": "1283197f4378e9c9044bb02e73fb96c4b892d1d26b15f250af4bce5052bef7f5",
+      "imports": [
+        "datetime",
+        "json",
+        "os"
+      ]
+    },
+    {
+      "path": "irl_dcb/data.py",
+      "bytes": 9691,
+      "sha256": "6ec299182d4a94bdbfb369d4bc82a0f00921ac4c3f5dcfcb619851e3e6624941",
+      "imports": [
+        "",
+        "numpy",
+        "os.path",
+        "scipy.ndimage",
+        "torch",
+        "torch.utils.data",
+        "torch.utils.data.sampler",
+        "warnings"
+      ]
+    },
+    {
+      "path": "irl_dcb/environment.py",
+      "bytes": 7636,
+      "sha256": "ee325c21f5e45819751d266e593e7d83c8cdcf87cf81f55cb3403d0218b65a1c",
+      "imports": [
+        "torch",
+        "utils",
+        "warnings"
+      ]
+    },
+    {
+      "path": "irl_dcb/gail.py",
+      "bytes": 6338,
+      "sha256": "85b32e40af8f2f7ee0e47b117f20f770019f64a3c605af449e60b254a25c7f36",
+      "imports": [
+        "torch",
+        "torch.nn.functional",
+        "torch.optim"
+      ]
+    },
+    {
+      "path": "irl_dcb/metrics.py",
+      "bytes": 6272,
+      "sha256": "e93ec38714c9fd864431133a646de59a6fb1bd11ee9b1a27c744cd2298acb232",
+      "imports": [
+        "",
+        "multimatch",
+        "numpy"
+      ]
+    },
+    {
+      "path": "irl_dcb/models.py",
+      "bytes": 4194,
+      "sha256": "5ea170ccdfe387859e1ad56a0e781b3b361b7205397f431cf276c30d50f954cf",
+      "imports": [
+        "torch",
+        "torch.nn",
+        "torch.nn.functional"
+      ]
+    },
+    {
+      "path": "irl_dcb/multimatch.py",
+      "bytes": 44954,
+      "sha256": "6ae29e67745709a0c6b76246caaca3994d6733846a5a46cb89df8132ba1504f2",
+      "imports": [
+        "collections",
+        "math",
+        "numpy"
+      ]
+    },
+    {
+      "path": "irl_dcb/ppo.py",
+      "bytes": 3110,
+      "sha256": "8876e93c6fd2efac2362ed6735c07ae9cd0be2e6e06d5be272f0c905dc7760bf",
+      "imports": [
+        "torch",
+        "torch.distributions",
+        "torch.optim"
+      ]
+    },
+    {
+      "path": "irl_dcb/trainer.py",
+      "bytes": 10402,
+      "sha256": "203de4a78f03e8c78176b543e51d5dd9383db4f1a73e4e5e714b828e98920233",
+      "imports": [
+        "",
+        "data",
+        "datetime",
+        "gail",
+        "numpy",
+        "os",
+        "ppo",
+        "torch",
+        "torch.nn.functional",
+        "torch.utils.data",
+        "torch.utils.tensorboard"
+      ]
+    },
+    {
+      "path": "irl_dcb/utils.py",
+      "bytes": 16500,
+      "sha256": "0f5ef87719324ee0d5be401cca65b4dda18dc856daa7bf9f6f44d0fb00f4c6aa",
+      "imports": [
+        "copy",
+        "numpy",
+        "os",
+        "re",
+        "shutil",
+        "torch",
+        "torch.distributions",
+        "warnings"
+      ]
+    },
+    {
+      "path": "plot_scanpath.py",
+      "bytes": 4363,
+      "sha256": "b08dfae0660bbe67e3ace293da507860259a99dabc82fca33af14040e94c9c90",
+      "imports": [
+        "argparse",
+        "json",
+        "matplotlib.image",
+        "matplotlib.patches",
+        "matplotlib.pyplot",
+        "numpy",
+        "os.path"
+      ]
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 74,
+      "sha256": "58fbbcd8c59679613367171cd745ef2c8e5cecc1dd06bf6837b9faea3a18f540"
+    },
+    {
+      "path": "train.py",
+      "bytes": 2026,
+      "sha256": "ad2922106e716508fba0a02dc8fc422e546a91890559fcb4f24487bdd66e5742",
+      "imports": [
+        "dataset",
+        "docopt",
+        "irl_dcb.builder",
+        "irl_dcb.config",
+        "irl_dcb.trainer",
+        "json",
+        "numpy",
+        "os.path",
+        "torch"
+      ]
+    },
+    {
+      "path": "trained_models/trained_discriminator.pkg",
+      "bytes": 3400839,
+      "sha256": "2606f04f6b2b0eed10d9aaadecc8a20539ed47e204e85b9a0b768fcbfeffda14"
+    },
+    {
+      "path": "trained_models/trained_generator.pkg",
+      "bytes": 13411655,
+      "sha256": "f6e8e2784c6b50002148c0a34b930b7c36cab7e20cb83adb6e55af62f81adf00"
+    },
+    {
+      "path": "trained_models/trained_generator_TA.pkg",
+      "bytes": 13419871,
+      "sha256": "44980008f069d1f8bcc6e07efcd35e69867a7c052f201de5d0215ac25f1b2473"
+    }
+  ]
+}

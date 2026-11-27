@@ -1,0 +1,11 @@
+{
+  "seed": 2026,
+  "image_size": [128, 80],
+  "sigma_source_pixels": 32.0,
+  "limits": {"train": 512, "validation": 96, "test": 96},
+  "epochs": 6,
+  "batch_size": 16,
+  "learning_rate": 0.003,
+  "threads": 2,
+  "device": "auto"
+}

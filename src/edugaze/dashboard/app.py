@@ -14,7 +14,7 @@ from edugaze.analysis import analyze_gaze
 from . import service
 
 ROOT = Path(__file__).resolve().parents[3]
-PAGES = ['Overview', 'Dataset explorer', 'Gaze workspace', 'Statistics', 'AOI analysis', 'Exports']
+PAGES = ['Overview', 'Dataset explorer', 'Gaze workspace', 'Statistics', 'AOI analysis', 'Exports', 'Educational study', 'Experimental webcam collection', 'Model predictions']
 ARTIFACTS = ['scan_artifact', 'heat_artifact', 'analysis_artifact', 'export_files']
 
 
@@ -233,12 +233,34 @@ def _exports(dataset, matched, image, participant, provenance):
 
 def main():
     st.set_page_config(page_title='EduGaze · Research workspace',page_icon='◉',layout='wide')
+    if st.query_params.get('workspace')=='education' and 'navigation' not in st.session_state:
+        st.session_state.navigation='Educational study'
     st.markdown('''<style>.block-container{max-width:1400px;padding-top:2rem} [data-testid="stMetric"]{background:white;border:1px solid #dce5eb;border-radius:12px;padding:16px} h1{letter-spacing:-.04em} [data-testid="stSidebar"]{border-right:1px solid #dce5eb}</style>''',unsafe_allow_html=True)
     st.title('EduGaze')
-    st.caption('VISUAL ATTENTION RESEARCH WORKSPACE · Recorded human gaze')
+    st.caption('MODEL PREDICTIONS · Not recorded human gaze' if st.session_state.get('navigation')=='Model predictions' else 'EXPERIMENTAL WEBCAM WORKSPACE · Raw model estimates' if st.session_state.get('navigation')=='Experimental webcam collection' else 'EDUCATIONAL STUDY WORKSPACE · Measured/synthetic provenance declared per study'
+               if st.session_state.get('navigation')=='Educational study' else 'VISUAL ATTENTION RESEARCH WORKSPACE · Recorded human gaze')
     with st.sidebar:
         st.markdown('### Research navigation')
         page = st.radio('Page',PAGES,key='navigation',label_visibility='collapsed')
+    if page == 'Model predictions':
+        from .prediction_app import main as prediction_main
+        prediction_main()
+        return
+    if page == 'Experimental webcam collection':
+        st.header('Experimental webcam collection')
+        st.warning('Raw model estimates, not recorded fixations. Real hardware accuracy has not been established. No COCO data is used here.')
+        st.code('python -m edugaze.collection.server', language='bash')
+        st.link_button('Open local consent and calibration interface', 'http://localhost:8520')
+        st.caption('Start the separate loopback collector in another terminal. It requests webcam access only after explicit consent; raw video is not stored. See docs/webcam_collection.md.')
+        return
+    if page == 'Educational study':
+        from .educational_app import main as educational_main
+        try:
+            educational_main()
+        except (OSError,ValueError,TypeError,KeyError) as exc:
+            st.error(f'Educational study input needs attention: {exc}')
+        return
+    with st.sidebar:
         with st.expander('Dataset location'):
             root = st.text_input('COCO-FreeView directory',value=os.environ.get('EDUGAZE_DATA_ROOT',str(ROOT/'data/raw/coco_freeview')),key='data_root')
             if st.button('Refresh dataset',key='refresh_dataset'):

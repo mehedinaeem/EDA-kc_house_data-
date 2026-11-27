@@ -47,6 +47,15 @@ def coordinate_mask(df, image_shape):
             & df.y_image.ge(0) & df.y_image.lt(height))
 
 
+
+def origin_title(title, data_kind):
+    if data_kind == 'synthetic_demo':
+        return 'SYNTHETIC DEMO · ' + title.replace('Recorded human gaze', 'Artificial gaze').replace('Recorded', 'Artificial').replace('recorded', 'artificial')
+    if data_kind == 'recorded_student_gaze':
+        return title.replace('Recorded human gaze', 'Recorded student gaze')
+    return title
+
+
 def new_canvas(matched, title, subtitle, *, bottom_inches=1.55):
     height, width = matched.pixels_bgr.shape[:2]
     image_inches = 9 * .86 * height / width
@@ -59,7 +68,7 @@ def new_canvas(matched, title, subtitle, *, bottom_inches=1.55):
     axes.set(xlim=(0, width), ylim=(height, 0), xlabel='Image x (pixels)', ylabel='Image y (pixels)')
     axes.tick_params(labelsize=8)
     axes.set_title(subtitle, fontsize=9, pad=9)
-    figure.suptitle(title, fontsize=14, fontweight='bold', y=.98)
+    figure.suptitle(origin_title(title,matched.data_kind), fontsize=14, fontweight='bold', y=.98)
     return figure, axes
 
 

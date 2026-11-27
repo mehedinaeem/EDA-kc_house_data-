@@ -143,3 +143,9 @@ including ten dashboard tests and the real-data AppTest workflow. Tests addition
 cover missing/empty/corrupt datasets, missing photographs, empty search results,
 invalid/uploaded AOIs, statistics-only exports, geometry, gap policy, PNG output and
 selection/settings invalidation. Earlier data, code and outputs are preserved.
+
+## Later integrated workspaces
+
+The sidebar also includes the separate [educational study](educational_studies.md),
+[experimental webcam collector](webcam_collection.md) and [model prediction](ml_baseline.md)
+workspaces. Model predictions never substitute for the recorded-gaze tabs.

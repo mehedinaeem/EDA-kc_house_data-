@@ -53,7 +53,7 @@ def compute_density(matched, *, participant=None, weighting='duration', sigma=32
                                 sigmaX=sigma, sigmaY=sigma, borderType=cv2.BORDER_CONSTANT)
     if not np.isfinite(bins).all() or bins.max() <= 0:
         raise ValueError('Density weights overflowed or produced an empty map')
-    metadata = {'kind': 'heatmap', 'data_kind': 'recorded_human_gaze',
+    metadata = {'kind': 'heatmap', 'data_kind': matched.data_kind,
                 'image_name': matched.path.name, 'weighting': weighting,
                 'weight_unit': 'ms' if weighting == 'duration' else 'fixations',
                 'sigma_pixels': float(sigma), 'kernel_radius_pixels': math.ceil(4 * sigma) if sigma else 0,
@@ -96,7 +96,8 @@ def plot_heatmap(matched, *, participant=None, weighting='duration', sigma=32.0,
                               cax=bar_axes, orientation='horizontal')
     colorbar.set_label(f'Relative {weighting}-weighted fixation density (per-map peak = 1)', fontsize=8)
     colorbar.ax.tick_params(labelsize=7)
-    figure.text(.09, .12/figure.get_figheight(), f'{density.metadata["used_fixations"]} recorded fixations · '
+    observation = 'artificial' if matched.data_kind == 'synthetic_demo' else 'recorded'
+    figure.text(.09, .12/figure.get_figheight(), f'{density.metadata["used_fixations"]} {observation} fixations · '
                 'pooled observations · no model-predicted attention', fontsize=8, color='#394756')
     metadata = dict(density.metadata, alpha=float(alpha), display_normalization='per-map peak = 1')
     return PlotResult(figure, axes, metadata)

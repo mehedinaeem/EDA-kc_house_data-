@@ -1,0 +1,159 @@
+{
+  "recorded_run": true,
+  "source": "actual local COCO-FreeView CPU experiment",
+  "configuration": {
+    "seed": 2026,
+    "image_size": [
+      128,
+      80
+    ],
+    "sigma_source_pixels": 32.0,
+    "limits": {
+      "train": 512,
+      "validation": 96,
+      "test": 96
+    },
+    "epochs": 6,
+    "batch_size": 16,
+    "learning_rate": 0.003,
+    "threads": 2,
+    "device": "auto"
+  },
+  "environment": {
+    "python": "3.14.4",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "opencv": "5.0.0",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43"
+  },
+  "parameter_count": 9361,
+  "best_epoch": 6,
+  "train_images": 512,
+  "validation_images": 96,
+  "training_loop_seconds": 7.2615746700003,
+  "reproducibility": {
+    "same_seed_real_data_repeat": true,
+    "state_dict_bit_identical": true,
+    "first_checkpoint_sha256": "8cf23ea06f7724d146ca7fa08265534557b3ca08da56906b3bc413f0616c0db9",
+    "repeat_checkpoint_sha256": "a4002e74f211f243e978f93f0fa7e218ffffdd5ef76cb75c2daa6f7f22991086"
+  },
+  "evaluation": {
+    "data_kind": "model_predicted_saliency",
+    "split": "test",
+    "checkpoint_sha256": "8cf23ea06f7724d146ca7fa08265534557b3ca08da56906b3bc413f0616c0db9",
+    "manifest_sha256": "479a584a2abc044ab825a5518f969013a516acdfd11b2a4e49fe741c12e6b061",
+    "map_size": [
+      128,
+      80
+    ],
+    "n_images": 96,
+    "models": {
+      "cnn": {
+        "CC": {
+          "mean": 0.4784058906865492,
+          "std": 0.12166824230269417,
+          "n_defined": 96,
+          "n_images": 96
+        },
+        "NSS": {
+          "mean": 1.6627058377079813,
+          "std": 0.5750915329275644,
+          "n_defined": 96,
+          "n_images": 96
+        },
+        "SIM": {
+          "mean": 0.36327226898121606,
+          "std": 0.050628643530283686,
+          "n_defined": 96,
+          "n_images": 96
+        },
+        "KL": {
+          "mean": 1.312209713519018,
+          "std": 0.26261136398936563,
+          "n_defined": 96,
+          "n_images": 96
+        }
+      },
+      "train_prior": {
+        "CC": {
+          "mean": 0.4778160487846345,
+          "std": 0.14035108393523796,
+          "n_defined": 96,
+          "n_images": 96
+        },
+        "NSS": {
+          "mean": 1.7671791365535983,
+          "std": 0.7296018278445779,
+          "n_defined": 96,
+          "n_images": 96
+        },
+        "SIM": {
+          "mean": 0.3679627293217001,
+          "std": 0.0507759836518118,
+          "n_defined": 96,
+          "n_images": 96
+        },
+        "KL": {
+          "mean": 1.3294176735495717,
+          "std": 0.2801632456439733,
+          "n_defined": 96,
+          "n_images": 96
+        }
+      },
+      "fixed_center": {
+        "CC": {
+          "mean": 0.41394722291082325,
+          "std": 0.08520350456567198,
+          "n_defined": 96,
+          "n_images": 96
+        },
+        "NSS": {
+          "mean": 1.3926168384668391,
+          "std": 0.346577883498344,
+          "n_defined": 96,
+          "n_images": 96
+        },
+        "SIM": {
+          "mean": 0.28853351904310637,
+          "std": 0.04556218035863324,
+          "n_defined": 96,
+          "n_images": 96
+        },
+        "KL": {
+          "mean": 1.5377773350450026,
+          "std": 0.24048863039628654,
+          "n_defined": 96,
+          "n_images": 96
+        }
+      },
+      "uniform": {
+        "CC": {
+          "mean": null,
+          "std": null,
+          "n_defined": 0,
+          "n_images": 96
+        },
+        "NSS": {
+          "mean": null,
+          "std": null,
+          "n_defined": 0,
+          "n_images": 96
+        },
+        "SIM": {
+          "mean": 0.1784956667859813,
+          "std": 0.036703387249586265,
+          "n_defined": 96,
+          "n_images": 96
+        },
+        "KL": {
+          "mean": 2.1479334080496386,
+          "std": 0.29360477383113476,
+          "n_defined": 96,
+          "n_images": 96
+        }
+      }
+    },
+    "metric_notes": "Image-wise macro means; undefined CC/NSS on constant maps are null and excluded with n_defined. NSS uses unsmoothed fixation multiplicities. KL uses epsilon 1e-12. Internal holdout, not official benchmark test.",
+    "limitations": "Single seed, limited data, sparse two-participant held-out targets, natural photographs only; no educational or learning-effect validation."
+  }
+}
